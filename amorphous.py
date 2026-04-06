@@ -1,8 +1,8 @@
 """
-Amorphos — Structural & Dynamical Analysis of Soft Matter and Amorphous Systems
-v0.5.0  |  C++17 backend (stubs) · PyQt6 UI · pybind11 bridge (pending)
+Amorphous — Structural & Dynamical Analysis of Soft Matter and Amorphous Systems
+v0.0.1  |  C++17 backend (stubs) · PyQt6 UI · pybind11 bridge (pending)
 
-New in v0.5:
+New in v0.0.1:
   • Real MSD kernel — sliding-window ensemble average ⟨Δr²(τ)⟩:
       – All lag times τ = 1…max_lag computed in one vectorised NumPy pass
       – Per-type partial MSD curves
@@ -13,7 +13,7 @@ New in v0.5:
   • Colormap selector in right panel — 20 curated cmaps across 5 categories,
     live preview swatches, applies to By-Atom-ID and By-Z-Depth viewport modes
 
-New in v0.4:
+Previous development (v0.0.1 initial release):
   • Multi-frame XYZ trajectory, OVITO scrubber, live g(r), 2D viewport
 """
 
@@ -365,7 +365,7 @@ class ConfigReader:
     """
     Auto-detects format and returns a Trajectory object.
     Supports:
-      Amorphos .dat  — # comment header, columns: ID Type X Y Z  (single frame)
+      Amorphous .dat  — # comment header, columns: ID Type X Y Z  (single frame)
       XYZ            — single-frame or multi-frame  (N / comment / Elem X Y Z)
       LAMMPS dump    — ITEM: ATOMS id type x y z    (single frame)
     """
@@ -390,7 +390,7 @@ class ConfigReader:
             # Could be single or multi-frame XYZ
             return ConfigReader._xyz_trajectory(lines, filepath)
 
-        st = ConfigReader._amorphos_dat(lines)
+        st = ConfigReader._amorphous_dat(lines)
         st.filename = filepath
         traj.frames.append(st); traj.timesteps.append(0)
         traj.is_multi = False
@@ -490,7 +490,7 @@ class ConfigReader:
         return traj
 
     @staticmethod
-    def _amorphos_dat(lines) -> SimulationState:
+    def _amorphous_dat(lines) -> SimulationState:
         rows = []
         box_override = None
 
@@ -954,7 +954,7 @@ class MSDParamDialog(QDialog):
     def __init__(self, traj: "Trajectory", parent=None):
         super().__init__(parent)
         self._traj = traj
-        self.setWindowTitle("Amorphos — MSD Parameters")
+        self.setWindowTitle("Amorphous — MSD Parameters")
         self.setMinimumWidth(380)
         self.setStyleSheet(STYLESHEET + "QDialog{background:#0F1217;}")
         lay = QVBoxLayout(self); lay.setContentsMargins(16,16,16,16); lay.setSpacing(10)
@@ -1027,7 +1027,7 @@ class MSDPlotWindow(QDialog):
         self._params   = params
         self._filename = filename
 
-        self.setWindowTitle("Amorphos — MSD  ⟨Δr²(τ)⟩")
+        self.setWindowTitle("Amorphous — MSD  ⟨Δr²(τ)⟩")
         self.setWindowFlags(self.windowFlags() | Qt.WindowType.Window)
         self.resize(1020, 700); self.setMinimumSize(760, 500)
         self.setStyleSheet(STYLESHEET + "QDialog{background:#0A0C0F;}")
@@ -1457,7 +1457,7 @@ class RDFPlotWindow(QDialog):
         self._live_worker   = None
         self._live_running  = False   # True while a background RDF is in flight
 
-        self.setWindowTitle("Amorphos — g(r)  Radial Distribution Function")
+        self.setWindowTitle("Amorphous — g(r)  Radial Distribution Function")
         self.setWindowFlags(self.windowFlags() | Qt.WindowType.Window)
         self.resize(1020, 680)
         self.setMinimumSize(760, 500)
@@ -1909,7 +1909,7 @@ class RDFPlotWindow(QDialog):
 class StubDialog(QMessageBox):
     def __init__(self, title: str, description: str, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Amorphos — Feature Stub")
+        self.setWindowTitle("Amorphous — Feature Stub")
         self.setIcon(QMessageBox.Icon.Information)
         self.setText(f"<b style='color:#00C8D4;font-size:13px;'>{title}</b>")
         self.setInformativeText(
@@ -2574,7 +2574,7 @@ class ConsolePanel(QWidget):
         self.log.setHtml(f"""
         <span style='color:{PALETTE["accent_cyan"]};'>
         ╔══════════════════════════════════════════════════╗<br>
-        ║  AMORPHOS v0.2.0 — Soft Matter Analysis Suite   ║<br>
+        ║  AMORPHOUS v0.0.1 — Soft Matter Analysis Suite   ║<br>
         ║  C++17 backend · PyQt6 · pybind11 bridge         ║<br>
         ╚══════════════════════════════════════════════════╝
         </span><br>
@@ -2591,7 +2591,7 @@ class ConsolePanel(QWidget):
 # ─────────────────────────────────────────────────────────────────────────────
 #  VIEW — Status Bar
 # ─────────────────────────────────────────────────────────────────────────────
-class AmorphosStatusBar(QStatusBar):
+class AmorphousStatusBar(QStatusBar):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.st = QLabel("  Ready")
@@ -2632,10 +2632,10 @@ class AmorphosStatusBar(QStatusBar):
 # ─────────────────────────────────────────────────────────────────────────────
 #  MAIN WINDOW
 # ─────────────────────────────────────────────────────────────────────────────
-class AmorphosMainWindow(QMainWindow):
+class AmorphousMainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Amorphos  ·  Structural & Dynamical Analysis Suite  v0.5")
+        self.setWindowTitle("Amorphous  ·  Structural & Dynamical Analysis Suite  v0.0.1")
         self.setMinimumSize(1280, 800); self.resize(1600, 960)
         self._state  = None      # current SimulationState (active frame)
         self._traj   = None      # Trajectory object (may be multi-frame)
@@ -2646,7 +2646,7 @@ class AmorphosMainWindow(QMainWindow):
         self._build_central()
         self._build_docks()
         self._build_statusbar()
-        self.console.log_warn("GUI v0.5 — trajectory scrubber + live g(r) active.")
+        self.console.log_warn("GUI v0.0.1 — Amorphous initial public release.")
 
     # ── Central ────────────────────────────────────────────────────────────
     def _build_central(self):
@@ -2827,7 +2827,7 @@ class AmorphosMainWindow(QMainWindow):
 
     # ── Status Bar ─────────────────────────────────────────────────────────
     def _build_statusbar(self):
-        self.status_bar = AmorphosStatusBar(self); self.setStatusBar(self.status_bar)
+        self.status_bar = AmorphousStatusBar(self); self.setStatusBar(self.status_bar)
 
     # ── Toolbar ────────────────────────────────────────────────────────────
     def _build_toolbar(self):
@@ -2855,7 +2855,7 @@ class AmorphosMainWindow(QMainWindow):
         path, _ = QFileDialog.getOpenFileName(
             self, "Open Configuration / Trajectory File", "",
             "All Supported (*.dat *.xyz *.dump *.lammpstrj *.txt);;"
-            "Amorphos DAT (*.dat);;XYZ Files (*.xyz);;"
+            "Amorphous DAT (*.dat);;XYZ Files (*.xyz);;"
             "LAMMPS Dump (*.dump *.lammpstrj);;All Files (*)"
         )
         if path: self._load_path(path)
@@ -3310,7 +3310,7 @@ class AmorphosMainWindow(QMainWindow):
         self._a(hm,"Report a Bug…","",stub("Report Bug"))
         self._a(hm,"Check for Updates…","",stub("Check Updates"))
         hm.addSeparator()
-        self._a(hm,"About Amorphos…","",self._about)
+        self._a(hm,"About Amorphous…","",self._about)
 
     def _a(self, menu, text, shortcut, handler):
         act = QAction(text, self)
@@ -3319,12 +3319,12 @@ class AmorphosMainWindow(QMainWindow):
         menu.addAction(act); return act
 
     def _about(self, checked=False):
-        dlg = QMessageBox(self); dlg.setWindowTitle("About Amorphos")
+        dlg = QMessageBox(self); dlg.setWindowTitle("About Amorphous")
         dlg.setStyleSheet(STYLESHEET + "QMessageBox{min-width:460px;}")
         dlg.setText(f"""
 <div style='font-family:Consolas;'>
-<span style='font-size:20px;color:{PALETTE['accent_cyan']};'>Amorphos</span>
-<span style='font-size:13px;color:{PALETTE['text_secondary']};'>&nbsp;v0.2.0</span>
+<span style='font-size:20px;color:{PALETTE['accent_cyan']};'>Amorphous</span>
+<span style='font-size:13px;color:{PALETTE['text_secondary']};'>&nbsp;v0.0.1</span>
 <hr style='border:1px solid {PALETTE['border']};'>
 <p style='color:{PALETTE['text_primary']};font-size:12px;line-height:1.6'>
 High-performance structural and dynamical analysis<br>of soft matter and amorphous systems.
@@ -3333,7 +3333,7 @@ High-performance structural and dynamical analysis<br>of soft matter and amorpho
 Backend &nbsp;·&nbsp; C++17 + OpenMP<br>
 Interface&nbsp;·&nbsp; PyQt6 + Matplotlib (FigureCanvasQTAgg)<br>
 Bridge &nbsp;&nbsp;·&nbsp; pybind11 · zero-copy float64 NumPy arrays<br>
-Formats &nbsp;·&nbsp; Amorphos .dat · XYZ · LAMMPS dump
+Formats &nbsp;·&nbsp; Amorphous .dat · XYZ · LAMMPS dump
 </p>
 </div>""")
         dlg.exec()
@@ -3344,7 +3344,7 @@ Formats &nbsp;·&nbsp; Amorphos .dat · XYZ · LAMMPS dump
 # ─────────────────────────────────────────────────────────────────────────────
 def main():
     app = QApplication(sys.argv)
-    app.setApplicationName("Amorphos")
+    app.setApplicationName("Amorphous")
 
     pal = QPalette()
     pal.setColor(QPalette.ColorRole.Window,          hex_to_qcolor(PALETTE['bg_deep']))
@@ -3359,7 +3359,7 @@ def main():
     app.setPalette(pal)
     app.setStyleSheet(STYLESHEET)
 
-    win = AmorphosMainWindow()
+    win = AmorphousMainWindow()
     if len(sys.argv) > 1:
         win._load_path(sys.argv[1])
     win.show()
